@@ -1,4 +1,4 @@
-# Fiche de cadrage - <nom de l'équipe>
+# Fiche de cadrage - SAO
 
 Algorithmie comparative - M2 Dev Manager Full Stack - EFREI Bordeaux - 2026-2027 - Alexandre STOPPINI
 
@@ -8,25 +8,24 @@ Les choix de cette fiche sont ceux de l'équipe : les approches, les prédiction
 
 ## 1. L'équipe
 
-- Nom de l'équipe : ...
-- Adresse du dépôt : ...
+- Nom de l'équipe : SAO
+- Adresse du dépôt : https://github.com/sandazzz/SAO-Tremplin-Alternance
 
 | Prénom et nom | Brique dont il ou elle est responsable |
 | --- | --- |
-| ... | ... |
-| ... | ... |
-| ... | ... |
+| Sandarisoa Rakotovelo | Brique 3 — Parcourir un réseau |
+| Amine Sbai | Brique 4 — Optimiser sous contrainte |
+| Oumou Touré | Briques 1 et 2 — Retrouver ; Ordonner et prioriser |
 
 En trio, chacun est responsable d'au moins une brique ; en duo, chacun en a deux. Le responsable porte les commits, l'ADR et les questions de sa brique : au pitch du 5 mars, c'est lui qui répond.
 
 ## 2. Le sujet
 
-- Le sujet choisi (1 pour le sujet libre ; 2, 3, 4 ou 5) : ...
-- Le client, en une ligne (l'entreprise, son activité) : ...
-- Sa question, telle que le cahier des charges la pose : ...
-- Ce que votre application vise à lui faire gagner, chiffré (la mesure le confirmera ou non) : ...
+- 5 — Tremplin Alternance, le rapprochement des offres et des candidats.
+- Le client, en une ligne (l'entreprise, son activité) : Tremplin Alternance, entreprise fictive qui rapproche alternants et entreprises en Nouvelle-Aquitaine, avec 150 000 offres et 300 000 candidats.
+- Sa question, telle que le cahier des charges la pose : « Peut-on calculer les recommandations de 300 000 candidats chaque nuit ou faut-il les calculer à la demande ? Avec quelle architecture ? »
+- Ce que votre application vise à lui faire gagner : réduire le temps de calcul des recommandations afin de proposer les dix offres les plus pertinentes à chaque candidat en moins de 8 heures pour un traitement nocturne, ou en moins de 500 ms pour un calcul à la demande. Améliorer également la recherche d'offres en prenant en compte les fautes de frappe.
 
-Sujet libre : votre cahier des charges est dans `CAHIER_DES_CHARGES.md`, à la racine du dépôt.
 
 ## 3. Les données
 
@@ -55,7 +54,7 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Une troisième approche, si vous en mesurez une | ... |
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | ... |
 | L'instance de référence : sa taille, ce qu'elle doit piéger | ... |
-| Le ou la responsable | ... |
+| Le ou la responsable | Oumou Touré |
 
 ### Brique 2 - Ordonner et prioriser : ...
 
@@ -69,7 +68,7 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Une troisième approche, si vous en mesurez une | ... |
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | ... |
 | L'instance de référence : sa taille, ce qu'elle doit piéger | ... |
-| Le ou la responsable | ... |
+| Le ou la responsable | Oumou Touré |
 
 ### Brique 3 - Parcourir un réseau : ...
 
@@ -83,7 +82,7 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Une troisième approche, si vous en mesurez une | ... |
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | ... |
 | L'instance de référence : sa taille, ce qu'elle doit piéger | ... |
-| Le ou la responsable | ... |
+| Le ou la responsable | Sandarisoa Rakotovelo |
 
 ### Brique 4 - Optimiser sous contrainte : ...
 
@@ -97,7 +96,7 @@ Une section par brique. Les deux approches se choisissent dans la liste du cours
 | Une troisième approche, si vous en mesurez une | ... |
 | La prédiction : laquelle gagnera, à quelle échelle et pourquoi (la complexité) | ... |
 | L'instance de référence : sa taille, ce qu'elle doit piéger | ... |
-| Le ou la responsable | ... |
+| Le ou la responsable | Amine Sbai |
 
 Si votre brique 4 est un problème de chargement (le sac à dos), la valeur des éléments n'est pas partout égale à leur poids : sinon, tous les rapports valeur sur poids valent 1 et le glouton par ratio ne départage rien.
 

@@ -18,7 +18,7 @@ Table candidat {
 }
 
 Table competence {
-  id_competence integer [pk]
+  id_competence varchar [pk]
   libelle varchar [not null]
 
   Note: 'Le même id_competence est utilisé dans Neo4j.'
@@ -39,7 +39,7 @@ Table recherche {
 
 Table offre_competence {
   id_offre integer [not null, ref: > offre.id_offre]
-  id_competence integer [not null, ref: > competence.id_competence]
+  id_competence varchar [not null, ref: > competence.id_competence]
 
   indexes {
     (id_offre, id_competence) [pk]
@@ -48,7 +48,7 @@ Table offre_competence {
 
 Table candidat_competence {
   id_candidat integer [not null, ref: > candidat.id_candidat]
-  id_competence integer [not null, ref: > competence.id_competence]
+  id_competence varchar [not null, ref: > competence.id_competence]
 
   indexes {
     (id_candidat, id_competence) [pk]
@@ -57,11 +57,22 @@ Table candidat_competence {
 
 Table formation_competence {
   id_formation integer [not null, ref: > formation.id_formation]
-  id_competence integer [not null, ref: > competence.id_competence]
+  id_competence varchar [not null, ref: > competence.id_competence]
 
   indexes {
     (id_formation, id_competence) [pk]
   }
+}
+
+Table formation_competence_requise {
+  id_formation integer [not null, ref: > formation.id_formation]
+  id_competence varchar [not null, ref: > competence.id_competence]
+
+  indexes {
+    (id_formation, id_competence) [pk]
+  }
+
+  Note: 'Compétences à maîtriser avant de suivre la formation. Une formation peut ne demander aucun prérequis.'
 }
 
 Table candidat_offre_recommandee {

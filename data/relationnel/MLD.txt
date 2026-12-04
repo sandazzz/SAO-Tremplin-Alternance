@@ -14,6 +14,9 @@ candidat_competence (#id_candidat, #id_competence)
 formation_competence (#id_formation, #id_competence)
   PK (id_formation, id_competence)
 
+formation_competence_requise (#id_formation, #id_competence)
+  PK (id_formation, id_competence)
+
 candidat_offre_recommandee (#id_candidat, #id_offre, score, rang, date_envoi)
   PK (id_candidat, id_offre)
   UNIQUE (id_candidat, rang)

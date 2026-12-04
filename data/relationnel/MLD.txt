@@ -1,0 +1,20 @@
+ville (id_ville PK, nom_ville)
+offre (id_offre PK, titre, description, #id_ville)
+candidat (id_candidat PK, #id_ville)
+competence (id_competence PK, libelle)
+formation (id_formation PK, duree_heures)
+recherche (id_recherche PK, mots_cles, #id_offre)
+
+offre_competence (#id_offre, #id_competence)
+  PK (id_offre, id_competence)
+
+candidat_competence (#id_candidat, #id_competence)
+  PK (id_candidat, id_competence)
+
+formation_competence (#id_formation, #id_competence)
+  PK (id_formation, id_competence)
+
+candidat_offre_recommandee (#id_candidat, #id_offre, score, rang, date_envoi)
+  PK (id_candidat, id_offre)
+  UNIQUE (id_candidat, rang)
+  CHECK (rang BETWEEN 1 AND 10)

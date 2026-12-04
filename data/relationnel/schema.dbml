@@ -1,0 +1,82 @@
+Table ville {
+  id_ville integer [pk]
+  nom_ville varchar [not null]
+}
+
+Table offre {
+  id_offre integer [pk]
+  titre varchar [not null]
+  description text [not null]
+  id_ville integer [not null, ref: > ville.id_ville]
+
+  Note: 'Une offre demande au moins une compétence.'
+}
+
+Table candidat {
+  id_candidat integer [pk]
+  id_ville integer [not null, ref: > ville.id_ville]
+}
+
+Table competence {
+  id_competence integer [pk]
+  libelle varchar [not null]
+
+  Note: 'Le même id_competence est utilisé dans Neo4j.'
+}
+
+Table formation {
+  id_formation integer [pk]
+  duree_heures integer [not null]
+
+  Note: 'Une formation apporte au moins une compétence.'
+}
+
+Table recherche {
+  id_recherche integer [pk]
+  mots_cles text [not null]
+  id_offre integer [not null, ref: > offre.id_offre]
+}
+
+Table offre_competence {
+  id_offre integer [not null, ref: > offre.id_offre]
+  id_competence integer [not null, ref: > competence.id_competence]
+
+  indexes {
+    (id_offre, id_competence) [pk]
+  }
+}
+
+Table candidat_competence {
+  id_candidat integer [not null, ref: > candidat.id_candidat]
+  id_competence integer [not null, ref: > competence.id_competence]
+
+  indexes {
+    (id_candidat, id_competence) [pk]
+  }
+}
+
+Table formation_competence {
+  id_formation integer [not null, ref: > formation.id_formation]
+  id_competence integer [not null, ref: > competence.id_competence]
+
+  indexes {
+    (id_formation, id_competence) [pk]
+  }
+}
+
+Table candidat_offre_recommandee {
+  id_candidat integer [not null, ref: > candidat.id_candidat]
+  id_offre integer [not null, ref: > offre.id_offre]
+  score decimal [not null]
+  rang integer [not null]
+  date_envoi timestamp [note: 'Vide tant que la notification n’a pas été envoyée.']
+
+  indexes {
+    (id_candidat, id_offre) [pk]
+    (id_candidat, rang) [unique]
+  }
+
+  checks {
+    `rang BETWEEN 1 AND 10` [name: 'rang_recommandation_valide']
+  }
+}
